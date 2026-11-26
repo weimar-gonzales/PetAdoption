@@ -32,6 +32,7 @@ export type HomePageExpectedValues = {
   readonly browseLink: string;
   readonly petsListingHeading: string;
   readonly findAPetForm: string;
+  readonly loginHeading: string;
   readonly petName: string;
 };
 
@@ -78,6 +79,7 @@ export const homePageData: HomePageData = {
     browseLink: 'Browse available pets',
     petsListingHeading: 'Pets looking for a home',
     findAPetForm: 'Find a pet',
+    loginHeading: 'Welcome back',
     petName: homePagePet.name,
   },
 };
