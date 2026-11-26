@@ -1,45 +1,55 @@
-import { expect, type Locator, type Page } from '@playwright/test';
-import type { HomePageExpectedValues } from '@site/data/home.data.js';
+import type { Locator, Page } from '@playwright/test';
+import { homePageData, type HomePageExpectedValues } from '@data/home.data.js';
+import { BasePage } from '@pages/BasePage.js';
 
-export class HomePage {
-  readonly page: Page;
-  readonly documentTitle: Locator;
-  readonly heroHeading: Locator;
-  readonly browseLink: Locator;
-  readonly petsListingHeading: Locator;
-  readonly findAPetForm: Locator;
-  readonly petDialog: Locator;
-  readonly loginHeading: Locator;
-
-  constructor(page: Page, expected: HomePageExpectedValues) {
-    this.page = page;
-    this.documentTitle = page.locator('title');
-    this.heroHeading = page.getByRole('heading', { name: expected.heroHeading });
-    this.browseLink = page.getByRole('link', { name: expected.browseLink });
-    this.petsListingHeading = page.getByRole('heading', { name: expected.petsListingHeading });
-    this.findAPetForm = page.getByRole('form', { name: expected.findAPetForm });
-    this.petDialog = page.getByRole('dialog');
-    this.loginHeading = page.getByRole('heading', { name: expected.loginHeading });
+export class HomePage extends BasePage {
+  constructor(page: Page, private readonly expected: HomePageExpectedValues = homePageData.expected) {
+    super(page);
   }
 
-  async goto() {
-    await this.page.goto('/');
-    await expect(this.page).toHaveURL('/');
+  get documentTitle(): Locator {
+    return this.currentPage.locator('title');
+  }
+
+  get heroHeading(): Locator {
+    return this.currentPage.getByRole('heading', { name: this.expected.heroHeading });
+  }
+
+  get browseLink(): Locator {
+    return this.currentPage.getByRole('link', { name: this.expected.browseLink });
+  }
+
+  get petsListingHeading(): Locator {
+    return this.currentPage.getByRole('heading', { name: this.expected.petsListingHeading });
+  }
+
+  get findAPetForm(): Locator {
+    return this.currentPage.getByRole('form', { name: this.expected.findAPetForm });
+  }
+
+  get petDialog(): Locator {
+    return this.currentPage.getByRole('dialog');
+  }
+
+  get loginHeading(): Locator {
+    return this.currentPage.getByRole('heading', { name: this.expected.loginHeading });
+  }
+
+  async goto(): Promise<void> {
+    await this.navigate('/');
   }
 
   petCard(name: string): Locator {
-    return this.page.locator('.pet-card').filter({
-      has: this.page.getByRole('heading', { name }),
+    return this.currentPage.locator('.pet-card').filter({
+      has: this.currentPage.getByRole('heading', { name }),
     });
   }
 
-  async openPetProfile(name: string) {
+  async openPetProfile(name: string): Promise<void> {
     await this.petCard(name).getByRole('button', { name: `View ${name}'s profile` }).click();
-    await expect(this.petDialog).toBeVisible();
-    await expect(this.petDialog.getByRole('heading', { name })).toBeVisible();
   }
 
-  async applyToAdopt(name: string) {
+  async applyToAdopt(name: string): Promise<void> {
     await this.petDialog.getByRole('button', { name: `Apply to adopt ${name}` }).click();
   }
 }

@@ -38,7 +38,7 @@ npm run test:debug
 npm run report
 ```
 
-The smoke command targets `site/tests/smoke`. The headed and debug commands still select Chromium explicitly. `report` opens the most recent HTML report.
+The smoke command targets `site/tests/smoke`, including `site/tests/smoke/home/TC0-public-home-listing.spec.ts` and `site/tests/smoke/adoption/TC1-signed-out-adoption.spec.ts`. The headed and debug commands still select Chromium explicitly. `report` opens the most recent HTML report.
 
 Playwright starts the Vite client with the root `npm run frontend` script and stops it after each run. Keep port 5173 free before starting a test. Do not start a separate server manually.
 
