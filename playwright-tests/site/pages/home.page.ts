@@ -1,4 +1,4 @@
-import { type Locator, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 import type { HomePageExpectedValues } from '@site/data/home.data.js';
 
 export class HomePage {
@@ -20,6 +20,7 @@ export class HomePage {
 
   async goto() {
     await this.page.goto('/');
+    await expect(this.page).toHaveURL('/');
   }
 
   petCard(name: string): Locator {
