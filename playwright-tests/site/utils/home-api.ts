@@ -9,9 +9,17 @@ export async function installHomeApiMocks(page: Page): Promise<void> {
     contentType: authMe.contentType,
     body: JSON.stringify(authMe.body),
   }));
-  await page.route(routes.pets, (route) => route.fulfill({
-    status: pets.status,
-    contentType: pets.contentType,
-    body: JSON.stringify(pets.body),
-  }));
+  await page.route(routes.pets, async (route) => {
+    const requestPath = new URL(route.request().url()).pathname;
+    if (requestPath !== '/api/pets') {
+      await route.fallback();
+      return;
+    }
+
+    await route.fulfill({
+      status: pets.status,
+      contentType: pets.contentType,
+      body: JSON.stringify(pets.body),
+    });
+  });
 }
